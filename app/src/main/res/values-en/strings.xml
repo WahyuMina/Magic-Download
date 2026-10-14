@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">MagicDownload</string>
+    <string name="app_subtitle">High-Resolution Media</string>
+
+    <!-- Hint & Input -->
+    <string name="hint_paste_url">Paste Link Here</string>
+    <string name="btn_download">Download</string>
+
+    <!-- Format & Quality -->
+    <string name="label_format_media">Media Format</string>
+    <string name="format_video">Video</string>
+    <string name="format_music">Music</string>
+    <string name="label_quality">Download Quality</string>
+
+    <!-- Quality Labels -->
+    <string name="quality_high">High</string>
+    <string name="quality_medium">Medium</string>
+
+    <string name="btn_cancel">Cancel</string>
+    <string name="hint_loop_tip">If download progress loops, press download once again</string>
+
+    <!-- Error Message / Notification -->
+    <string name="error_empty_url">Hey! Don\'t ask me to download thin air!</string>
+    <string name="error_invalid_url">That\'s not a link! Please enter a valid URL!</string>
+    <string name="toast_permission_notification">Please allow notifications to view the download status.</string>
+
+    <!-- Toast & Engine -->
+    <string name="toast_engine_updated">Engine successfully updated!</string>
+    <string name="toast_engine_latest">Engine is already at the latest version.</string>
+
+    <!-- Splash Screen -->
+    <string name="version_prefix">Version %1$s</string>
+    <string name="branding_text">Made by WahyuMina✨</string>
+
+    <!-- ViewModel & Notifications -->
+    <string name="notif_channel_name">Media Download Status</string>
+    <string name="notif_channel_desc">Shows download progress for the MagicDownload app</string>
+    <string name="notif_opening_path">Opening download path...</string>
+
+    <string name="msg_downloading">Downloading...</string>
+    <string name="msg_invalid_url">Invalid URL format! Enter a valid web link!</string>
+    <string name="msg_storage_error">Failed to allocate storage space. Make sure you have enough memory!</string>
+    <string name="msg_download_success">Download Finished!</string>
+    <string name="msg_download_failed">Download Failed! Check your internet connection or URL validity.</string>
+    <string name="msg_download_canceled">Download canceled!</string>
+
+    <string name="notif_done_tap_to_play">Done! Tap to play media directly.</string>
+    <string name="notif_done_manual_folder">Downloaded, but tracking failed! Open the folder manually.</string>
+    <string name="notif_eta_format"> | Remaining: %1$d s</string>
+</resources>
