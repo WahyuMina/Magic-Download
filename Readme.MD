@@ -4,43 +4,41 @@
   <img src="art/Logo.png" alt="Logo MagicDownload" widht="10%"/>
 </div>
 
-MagicDownload adalah aplikasi ekstraksi media berbasis Android yang dikembangkan menggunakan Kotlin. Aplikasi ini memanfaatkan mesin `yt-dlp` untuk mengekstrak dan mengunduh media dari berbagai platform web yang didukung.
+MagicDownload is an Android-based media extraction application developed using Kotlin. It utilizes the `yt-dlp` engine to extract and download media from various supported web platforms.
 
-## Dukung Pengembang🍵
-Aplikasi ini 100% gratis dan bebas iklan. Namun, jika *MagicDownload* membantumu dan kamu ingin mentraktir saya segelas kopi agar mesin ini terus mendapatkan *update*, kamu bisa memberikan dukungan melalui:
+## Support the Developer 🍵
+This app is 100% free and ad-free. However, if *MagicDownload* has been helpful to you and you'd like to buy me a coffee to keep the project updated, you can show your support here:
 
 https://saweria.co/WahyuMina
 
-## Fitur Utama
-* **Unduh dari Banyak Platform:** Mendukung pengunduhan video dan musik dari berbagai situs web dan media sosial populer secara langsung.
-* **Bebas Pilih Kualitas:** Tersedia pilihan resolusi video (mulai dari ukuran hemat kuota hingga 1080p) dan kualitas audio jernih (MP3).
-* **Otomatis Rapi:** Video dan suara digabungkan secara otomatis dengan kualitas terbaik, siap diputar tanpa aplikasi tambahan.
-* **Unduh di Latar Belakang:** Proses unduhan tetap berjalan lancar meskipun kamu sedang membuka aplikasi lain, lengkap dengan pantauan progres di notifikasi HP.
-* **Langsung Tersimpan:** Hasil unduhan otomatis masuk ke folder `Downloads` di HP-mu tanpa harus repot mengatur perizinan penyimpanan yang membingungkan.
+## Key Features
+* **Multi-Platform Downloads:** Supports direct video and music downloads from various popular websites and social media platforms.
+* **Flexible Quality Options:** Choose from various video resolutions (ranging from data-saving sizes to 1080p) and clear audio quality (MP3).
+* **Automatic Merging:** Video and audio are automatically merged at the highest quality, ready for playback without extra apps.
+* **Background Downloads:** Downloads continue smoothly while you use other apps, with progress monitoring via phone notifications.
+* **Direct Saving:** Downloads are automatically saved to your phone's `Downloads` folder—no need to deal with confusing storage permission settings.
 
-## Stack Teknis
-* **Bahasa:** Kotlin
-* **Arsitektur:** MVVM (Model-View-ViewModel)
-* **Konkurensi:** Kotlin Coroutines, LiveData
-* **Implementasi UI:** ViewBinding
-* **Dependensi Utama:** [youtubedl-android](https://github.com/junkfood02/youtubedl-android)
+## Technical Stack
+* **Language:** Kotlin
+* **Architecture:** MVVM (Model-View-ViewModel)
+* **Concurrency:** Kotlin Coroutines, LiveData
+* **UI Implementation:** ViewBinding
+* **Key Dependency:** [youtubedl-android](https://github.com/junkfood02/youtubedl-android)
 
-## Petunjuk Build
-1. Klon repositori ini ke mesin lokal Anda.
-2. Buka proyek di **Android Studio** (disarankan menggunakan AGP 8.0+).
-3. Pastikan `buildConfig = true` telah diaktifkan di dalam blok `buildFeatures` pada file `build.gradle.kts` tingkat modul Anda.
-4. Lakukan Gradle Sync dan jalankan aplikasi pada emulator atau perangkat fisik (API Level 26+).
+## Build Instructions
+1. Clone this repository to your local machine.
+2. Open the project in **Android Studio** (AGP 8.0+ recommended). 3. Ensure `buildConfig = true` is enabled within the `buildFeatures` block of your module-level `build.gradle.kts` file.
+4. Perform a Gradle Sync and run the app on an emulator or physical device (API Level 26+).
 
-## Cara install
-1. Unduh file `MagicDownload-v1.3.5.apk` yang ada di bagian **[Releases](https://github.com/WahyuMina/Magic-Download/releases/tag/V1.3.5)**.
-2. Buka file APK yang sudah diunduh.
-3. Jika muncul peringatan *"Install from Unknown Sources"* (Instal dari Sumber Tidak Dikenal), berikan izin pada peramban/file manager-mu.
-4. Klik **Install** dan tunggu hingga selesai. MagicDownload siap digunakan!
+## Installation
+1. Download the `MagicDownload-v1.4.0.apk` file from the **[Releases](https://github.com/WahyuMina/Magic-Download/releases/tag/V1.4.0)** section.
+2. Open the downloaded APK file.
+3. If an *"Install from Unknown Sources"* warning appears, grant the necessary permission to your browser or file manager.
+4. Tap **Install** and wait for the process to complete. MagicDownload is ready to use!
 
-## Apa Yang Baru?
-* Mengatasi progress thumbnail tidak keluar
-* Mengatasi mode mengambang tidak bisa menggeser saat pengunduhan di tekan
+## What's New?
+* Added English language support.
+* Fixed an issue where the floating mode could not be swiped while the download button was pressed.
 
 ## License & Disclaimer
 This project is licensed under the MIT License.
-
