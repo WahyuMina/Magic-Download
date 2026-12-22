@@ -2,28 +2,57 @@ package com.CF.magicdwonload
 
 import android.app.Application
 import android.util.Log
-import com.yausername.aria2c.Aria2c
 import com.yausername.ffmpeg.FFmpeg
 import com.yausername.youtubedl_android.YoutubeDL
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 class App : Application() {
 
+    companion object {
+        private const val TAG = "MagicDownload"
+
+        val initResult = CompletableDeferred<Boolean>()
+        @Volatile var isYoutubeDlReady: Boolean = false
+            private set
+        @Volatile var isFfmpegReady: Boolean = false
+            private set
+    }
+
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
     override fun onCreate() {
         super.onCreate()
-        // Panggil fungsi inisialisasi agar onCreate tetap bersih
-        initMediaEngines()
+        appScope.launch {
+            initMediaEngines()
+        }
     }
 
     private fun initMediaEngines() {
-        try {
-            // Pemanggilan elegan karena sudah di-import di atas!
+        isYoutubeDlReady = runCatching {
             YoutubeDL.getInstance().init(this)
-            FFmpeg.getInstance().init(this)
-            Aria2c.getInstance().init(this)
+        }.onFailure { e ->
+            Log.e(TAG, "Gagal init YoutubeDL", e)
+        }.isSuccess
 
-            Log.d("MagicDownload", "Mesin Ekstraksi berhasil dinyalakan!")
-        } catch (e: Exception) {
-            Log.e("MagicDownload", "Gagal inisialisasi mesin utama: ${e.message}")
+        isFfmpegReady = runCatching {
+            FFmpeg.getInstance().init(this)
+        }.onFailure { e ->
+            Log.e(TAG, "Gagal init FFmpeg", e)
+        }.isSuccess
+
+        // Aria2c.init(this) dilepas dulu karena YoutubeDLExtractor tidak memakai "--downloader libaria2c.so".
+        // Jika nanti ingin dipakai, tambahkan blok runCatching terpisah untuk Aria2c di sini.
+
+        val allCoreReady = isYoutubeDlReady && isFfmpegReady
+        if (allCoreReady) {
+            Log.d(TAG, "Mesin inti (YoutubeDL & FFmpeg) siap digunakan")
+        } else {
+            Log.w(TAG, "Status init -> YoutubeDL=$isYoutubeDlReady, FFmpeg=$isFfmpegReady")
         }
+        initResult.complete(allCoreReady)
     }
 }

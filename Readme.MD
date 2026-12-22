@@ -31,14 +31,14 @@ https://saweria.co/WahyuMina
 4. Perform a Gradle Sync and run the app on an emulator or physical device (API Level 26+).
 
 ## Installation
-1. Download the `MagicDownload-v1.4.0.apk` file from the **[Releases](https://github.com/WahyuMina/Magic-Download/releases/tag/V1.4.0)** section.
+1. Download the `MagicDownload-v1.5.0.apk` file from the **[Releases](https://github.com/WahyuMina/Magic-Download/releases/tag/V1.5.0)** section.
 2. Open the downloaded APK file.
 3. If an *"Install from Unknown Sources"* warning appears, grant the necessary permission to your browser or file manager.
 4. Tap **Install** and wait for the process to complete. MagicDownload is ready to use!
 
 ## What's New?
-* Added English language support.
-* Fixed an issue where the floating mode could not be swiped while the download button was pressed.
+* Optimization Download Option Video.
+* fixing the issue of being unable to download from the platform.
 
 ## License & Disclaimer
 This project is licensed under the MIT License.

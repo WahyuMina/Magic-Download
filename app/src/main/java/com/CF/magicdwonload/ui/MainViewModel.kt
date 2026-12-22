@@ -16,6 +16,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.CF.magicdwonload.R
 import com.CF.magicdwonload.extractor.YoutubeDLExtractor
 import com.yausername.youtubedl_android.YoutubeDLRequest
 import kotlinx.coroutines.Dispatchers
@@ -51,10 +52,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 channelId,
-                "Status Unduhan Media",
+                getApplication<Application>().getString(R.string.notif_channel_name),
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Menampilkan progress unduhan dari aplikasi MagicDownload"
+                description = getApplication<Application>().getString(R.string.notif_channel_desc)
             }
             notificationManager.createNotificationChannel(channel)
         }
@@ -112,13 +113,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun startExtraction(url: String, quality: String) {
         if (!extractor.isUrlValid(url)) {
-            _resultMessage.value = "Format URL salah! Masukkan tautan internet yang benar!"
+            _resultMessage.value = getApplication<Application>().getString(R.string.msg_invalid_url)
             return
         }
 
         viewModelScope.launch {
             _isLoading.value = true
-            _resultMessage.value = "Sedang Mengunduh..."
+            _resultMessage.value = getApplication<Application>().getString(R.string.msg_downloading)
             _downloadProgress.value = 0
 
             val request = YoutubeDLRequest(url)
@@ -149,12 +150,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
 
-            updateSystemNotification(0, "Membuka Jalur unduhan...")
+            updateSystemNotification(0, getApplication<Application>().getString(R.string.notif_opening_path))
 
             val result = withContext(Dispatchers.IO) {
                 extractor.downloadMedia(url, quality, targetFolder) { progress, eta, sizeStatus ->
                     val currentProgress = progress.toInt()
-                    val timeRemaining = if (eta > 0 && currentProgress >= 0) " | Sisa: ${eta} dtk" else ""
+                    val timeRemaining = if (eta > 0 && currentProgress >= 0) getApplication<Application>().getString(R.string.notif_eta_format, eta) else ""
 
                     // Wajib postValue karena berada di Background Thread
                     _downloadProgress.postValue(currentProgress)
@@ -170,6 +171,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
 
             if (result.startsWith("SUKSES")) {
+                _resultMessage.value = getApplication<Application>().getString(R.string.msg_download_success)
                 var downloadedFilePath = result.substringAfter("|")
                 val trackedFile = File(downloadedFilePath)
 
@@ -184,16 +186,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     }
                 }
 
-                _resultMessage.value = "Unduhan Selesai!"
 
                 if (downloadedFilePath.isNotEmpty() && File(downloadedFilePath).exists()) {
                     MediaScannerConnection.scanFile(getApplication(), arrayOf(downloadedFilePath), null, null)
-                    updateSystemNotification(100, "Selesai! Ketuk untuk langsung memutar media.", true, downloadedFilePath)
+                    updateSystemNotification(100, getApplication<Application>().getString(R.string.notif_done_tap_to_play), true, downloadedFilePath)
                 } else {
-                    updateSystemNotification(100, "Selesai diunduh, tapi gagal dilacak! Buka folder manual.", true, null)
+                    updateSystemNotification(100, getApplication<Application>().getString(R.string.notif_done_manual_folder), true, null)
                 }
             } else {
-                _resultMessage.value = "Unduhan Gagal! Periksa koneksi internet atau validitas URL."
+                _resultMessage.value = getApplication<Application>().getString(R.string.msg_download_failed)
                 notificationManager.cancel(notificationId)
             }
 
@@ -209,7 +210,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
                 withContext(Dispatchers.Main) {
                     _isLoading.value = false
-                    _resultMessage.value = "Unduhan dibatalkan!"
+                    _resultMessage.value = getApplication<Application>().getString(R.string.msg_download_canceled)
                     // Matikan notifikasi sistem jika dibatalkan
                     notificationManager.cancel(notificationId)
                 }

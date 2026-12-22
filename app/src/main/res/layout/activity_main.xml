@@ -10,213 +10,241 @@
     android:padding="24dp"
     tools:context=".ui.MainActivity">
 
+    <!-- Tombol Bendera & Bahasa DI luar -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnLanguage"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:text="🇮🇩 ID"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="#FFD700"
+        app:strokeColor="#FFD700"
+        app:strokeWidth="1dp"
+        app:cornerRadius="12dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Card Utama Berada di Bawah Tombol Bahasa -->
     <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         app:cardCornerRadius="24dp"
         app:cardElevation="8dp"
         app:strokeWidth="1dp"
         app:strokeColor="#FFD700"
         app:cardBackgroundColor="#1E1E1E"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnLanguage"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!--  Short Display  -->
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fillViewport="true">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="28dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="MagicDownload"
-                android:textSize="28sp"
-                android:textStyle="bold"
-                android:textColor="#FFD700"
-                android:layout_marginBottom="6dp"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="High Resolution Media"
-                android:textSize="13sp"
-                android:textColor="#A0A0A0"
-                android:layout_marginBottom="28dp"/>
-
-            <FrameLayout
-                android:id="@+id/thumbnailContainer"
-                android:layout_width="match_parent"
-                android:layout_height="150dp"
-                android:layout_marginBottom="15dp"
-                android:visibility="gone">
-
-
-            <ImageView
-                android:id="@+id/thumbnailPreview"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                android:visibility="gone"
-                android:layout_marginBottom="15dp"/>
-
-                <ProgressBar
-                    android:id="@+id/thumbnailLoading"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_gravity="center"
-                    android:indeterminateTint="#FFD700"/>
-
-            </FrameLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/urlInputLayout"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Tempel Tautan Di Sini"
-                app:hintTextColor="#FFD700"
-                app:boxStrokeColor="#FFD700"
-                app:boxBackgroundColor="#2A2A2A"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
-
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etUrl"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="#FFFFFF"
-                    android:inputType="textUri"/>
-            </com.google.android.material.textfield.TextInputLayout>
-
             <LinearLayout
-                android:id="@+id/layoutOptions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:visibility="gone"
-                android:layout_marginTop="24dp">
+                android:padding="28dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Format Media"
-                    android:textStyle="bold"
-                    android:textColor="#FFD700"
-                    android:layout_marginBottom="8dp"/>
-
-                <RadioGroup
-                    android:id="@+id/rgFormat"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="16dp">
-
-                    <RadioButton
-                        android:id="@+id/rbVideo"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:checked="true"
-                        android:buttonTint="#FFD700"
-                        android:textColor="#FFFFFF"
-                        android:text="Video" />
-
-                    <RadioButton
-                        android:id="@+id/rbMusic"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:buttonTint="#FFD700"
-                        android:textColor="#FFFFFF"
-                        android:text="Music" />
-                </RadioGroup>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Kualitas Unduhan"
-                    android:textStyle="bold"
-                    android:textColor="#FFD700"
-                    android:layout_marginBottom="8dp"/>
-
+                <!-- Header: Judul & Subtitle -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="15dp">
+                    android:orientation="vertical"
+                    android:layout_marginBottom="28dp">
 
-                <Spinner
-                    android:id="@+id/spinnerQuality"
-                    android:layout_width="0dp"
-                    android:layout_height="50dp"
-                    android:layout_weight="1"
-                    android:paddingStart="8dp"
-                    android:backgroundTint="#FFD700"
-                    android:layout_marginBottom="15dp"/>
-                    
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnCancel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="50dp"
-                    android:layout_marginStart="12dp"
-                    android:text="Batal"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="MagicDownload"
+                        android:textSize="28sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFD700"
+                        android:layout_marginBottom="6dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/app_subtitle"
+                        android:textSize="13sp"
+                        android:textColor="#A0A0A0"/>
+                </LinearLayout>
+
+                <!-- Thumbnail Container -->
+                <FrameLayout
+                    android:id="@+id/thumbnailContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="150dp"
+                    android:layout_marginBottom="15dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/thumbnailPreview"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:contentDescription="@string/app_name"
+                        android:visibility="gone"/>
+
+                    <ProgressBar
+                        android:id="@+id/thumbnailLoading"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="center"
+                        android:indeterminateTint="#FFD700"/>
+                </FrameLayout>
+
+                <!-- Input URL -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/urlInputLayout"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_paste_url"
+                    app:hintTextColor="#FFD700"
+                    app:boxStrokeColor="#FFD700"
+                    app:boxBackgroundColor="#2A2A2A"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etUrl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#FFFFFF"
+                        android:inputType="textUri"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Options Layout -->
+                <LinearLayout
+                    android:id="@+id/layoutOptions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
                     android:visibility="gone"
+                    android:layout_marginTop="24dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_format_media"
+                        android:textStyle="bold"
+                        android:textColor="#FFD700"
+                        android:layout_marginBottom="8dp"/>
+
+                    <RadioGroup
+                        android:id="@+id/rgFormat"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="16dp">
+
+                        <RadioButton
+                            android:id="@+id/rbVideo"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:checked="true"
+                            android:buttonTint="#FFD700"
+                            android:textColor="#FFFFFF"
+                            android:text="@string/format_video"/>
+
+                        <RadioButton
+                            android:id="@+id/rbMusic"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#FFD700"
+                            android:textColor="#FFFFFF"
+                            android:text="@string/format_music"/>
+                    </RadioGroup>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_quality"
+                        android:textStyle="bold"
+                        android:textColor="#FFD700"
+                        android:layout_marginBottom="8dp"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="15dp">
+
+                        <Spinner
+                            android:id="@+id/spinnerQuality"
+                            android:layout_width="0dp"
+                            android:layout_height="50dp"
+                            android:layout_weight="1"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:backgroundTint="#FFD700"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCancel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_marginStart="12dp"
+                            android:text="@string/btn_cancel"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:visibility="gone"
+                            app:cornerRadius="12dp"
+                            app:backgroundTint="@android:color/transparent"
+                            android:textColor="#808080"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Tombol Unduh -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDownload"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/btn_download"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
                     app:cornerRadius="12dp"
-                    app:backgroundTint="@android:color/transparent"
-                    android:textColor="#808080"/>
-            </LinearLayout>
+                    android:backgroundTint="#FFD700"
+                    android:textColor="#121212"/>
+
+                <!-- Progress Bar -->
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressDownload"
+                    android:layout_width="match_parent"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="24dp"
+                    android:visibility="gone"
+                    android:indeterminate="false"
+                    app:trackCornerRadius="3dp"
+                    app:trackColor="#333333"
+                    app:indicatorColor="#FFD700"/>
+
+                <!-- Loop Tip -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_loop_tip"
+                    android:textSize="13sp"
+                    android:textAlignment="center"
+                    android:textColorHint="#A0A0A0"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="5dp"/>
 
             </LinearLayout>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnDownload"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:layout_marginTop="16dp"
-                android:text="Mengunduh"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:cornerRadius="12dp"
-                android:backgroundTint="#FFD700"
-                android:textColor="#121212"/>
-
-            <com.google.android.material.progressindicator.LinearProgressIndicator
-                android:id="@+id/progressDownload"
-                android:layout_width="match_parent"
-                android:layout_height="6dp"
-                android:layout_marginTop="24dp"
-                android:visibility="gone"
-                android:indeterminate="false"
-                app:trackCornerRadius="3dp"
-                app:trackColor="#333333"
-                app:indicatorColor="#FFD700"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:hint="Jika progres mengunduh terjadi loop tekan mengunduh sekali lagi"
-                android:textSize="13sp"
-                android:textAlignment="center"
-                android:textColorHint="#A0A0A0"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="5dp"/>
-
-            </LinearLayout>
-
         </androidx.core.widget.NestedScrollView>
     </com.google.android.material.card.MaterialCardView>
 </androidx.constraintlayout.widget.ConstraintLayout>

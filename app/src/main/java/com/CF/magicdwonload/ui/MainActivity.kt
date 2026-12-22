@@ -10,13 +10,15 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
+import androidx.core.os.LocaleListCompat
 import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.lifecycleScope
 import com.CF.magicdwonload.R
 import com.CF.magicdwonload.databinding.ActivityMainBinding
 import kotlinx.coroutines.launch
-import java.security.DrbgParameters
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -31,7 +33,11 @@ class MainActivity : AppCompatActivity() {
         ActivityResultContracts.RequestPermission()
     ) { isGranted: Boolean ->
         if (!isGranted) {
-            Toast.makeText(this, "Mohon izinkan notifikasi untuk melihat status unduhan", Toast.LENGTH_LONG).show()
+            Toast.makeText(
+                this,
+                getString(R.string.toast_permission_notification),
+                Toast.LENGTH_LONG
+            ).show()
         }
     }
 
@@ -40,11 +46,34 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        setupLanguageButton()
         checkNotificationPermission()
         updateYoutubeDLExtractor()
         setupQualitySpinner(videoQualities) // Baku awal: Video
         setupListeners()
         observeViewModel()
+    }
+
+    private fun setupLanguageButton() {
+        // Cek bahasa yang sedan aktif
+        val currentLocales = AppCompatDelegate.getApplicationLocales()
+        val currentLangTag = if (!currentLocales.isEmpty) {
+            currentLocales.get(0)?.language
+        } else {
+            Locale.getDefault().language
+        }
+
+        val isEnglish = currentLangTag == "en"
+
+        // Tampilkan bendera & teks sesuai bahasa aktif
+        binding.btnLanguage.text = if (isEnglish) "🇬🇧 EN" else "🇮🇩 ID"
+
+        // Aksi klik untuk berganti bahasa
+        binding.btnLanguage.setOnClickListener {
+            val targetLang = if (isEnglish) "in" else "en"
+            val appLocales = LocaleListCompat.forLanguageTags(targetLang)
+            AppCompatDelegate.setApplicationLocales(appLocales)
+        }
     }
 
     private fun checkNotificationPermission() {
@@ -100,9 +129,9 @@ class MainActivity : AppCompatActivity() {
             val selectedQuality = binding.spinnerQuality.selectedItem.toString()
 
             if (urlInput.isEmpty()) {
-                binding.urlInputLayout.error = "Hei! Jangan suruh aku mengunduh udara kosong!"
+                binding.urlInputLayout.error = getString(R.string.error_empty_url)
             } else if (!android.util.Patterns.WEB_URL.matcher(urlInput).matches()) {
-                binding.urlInputLayout.error = "Itu bukan tautan! Masukkan URL yang valid!"
+                binding.urlInputLayout.error = getString(R.string.error_invalid_url)
             } else {
                 binding.urlInputLayout.error = null
                 viewModel.startExtraction(urlInput, selectedQuality)
@@ -181,9 +210,11 @@ class MainActivity : AppCompatActivity() {
 
                     )
                     // menampilkan ukuran file audio
+                    val highLabel = getString(R.string.quality_high)
+                    val mediumLabel = getString(R.string.quality_medium)
                     musicQualities = arrayOf(
-                        "320kbps (Tinggi) (${formatMB(sAudioHigh)})",
-                        "128kbps (Sedang) (${formatMB(sAudioLow)})"
+                        "320kbps ($highLabel) (${formatMB(sAudioHigh)})",
+                        "128kbps ($mediumLabel) (${formatMB(sAudioLow)})"
                     )
 
                     if (binding.rbVideo.isChecked) {
@@ -246,9 +277,9 @@ class MainActivity : AppCompatActivity() {
                 // Kembail ke UI Thread untuk menampilkan pesan
                 kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
                     if (status == com.yausername.youtubedl_android.YoutubeDL.UpdateStatus.DONE) {
-                        Toast.makeText(this@MainActivity, "Mesin Berhasil Diperbarui!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@MainActivity, getString(R.string.toast_engine_updated), Toast.LENGTH_SHORT).show()
                     } else {
-                        Toast.makeText(this@MainActivity, "Mesin Sudah Versi Terbaru.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@MainActivity, getString(R.string.toast_engine_latest), Toast.LENGTH_SHORT).show()
                     }
                 }
             } catch (e: Exception) {

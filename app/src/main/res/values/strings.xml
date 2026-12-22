@@ -1,3 +1,50 @@
 <resources>
     <string name="app_name" translatable="false">MagicDownload</string>
+    <string name="app_subtitle">Media Resolusi Tinggi</string>
+
+    <!-- Input & Petunjuk -->
+    <string name="hint_paste_url">Tempel Tautan Di Sini</string>
+    <string name="btn_download">Mengunduh</string>
+
+    <!-- Format & Kualitas -->
+    <string name="label_format_media">Format Media</string>
+    <string name="format_video">Video</string>
+    <string name="format_music">Musik</string>
+    <string name="label_quality">Kualitas Unduhan</string>
+
+    <!-- Label Kualitas -->
+    <string name="quality_high">Tinggi</string>
+    <string name="quality_medium">Sedang</string>
+
+    <string name="btn_cancel">Batal</string>
+    <string name="hint_loop_tip">Jika progres mengunduh terjadi loop tekan mengunduh sekali lagi</string>
+
+    <!-- Pesan Error / Notifikasi -->
+    <string name="error_empty_url">Hei! Jangan suruh aku mengunduh udara kosong!</string>
+    <string name="error_invalid_url">Itu bukan tautan! Masukkan URL yang valid!</string>
+    <string name="toast_permission_notification">Mohon izinkan notifikasi untuk melihat status unduhan</string>
+
+    <!-- Toast & Engine -->
+    <string name="toast_engine_updated">Mesin Berhasil Diperbarui!</string>
+    <string name="toast_engine_latest">Mesin Sudah Versi Terbaru.</string>
+
+    <!-- Splash Screen -->
+    <string name="version_prefix">Versi %1$s</string>
+    <string name="branding_text">Made by WahyuMina✨</string>
+
+    <!-- ViewModel & Notifications -->
+    <string name="notif_channel_name">Status Unduhan Media</string>
+    <string name="notif_channel_desc">Menampilkan progress unduhan dari aplikasi MagicDownload</string>
+    <string name="notif_opening_path">Membuka Jalur unduhan...</string>
+
+    <string name="msg_downloading">Sedang Mengunduh...</string>
+    <string name="msg_invalid_url">Format URL salah! Masukkan tautan internet yang benar!</string>
+    <string name="msg_storage_error">Gagal mengalokasikan ruang penyimpanan. Pastikan memori cukup!</string>
+    <string name="msg_download_success">Unduhan Selesai!</string>
+    <string name="msg_download_failed">Unduhan Gagal! Periksa koneksi internet atau validitas URL.</string>
+    <string name="msg_download_canceled">Unduhan dibatalkan!</string>
+
+    <string name="notif_done_tap_to_play">Selesai! Ketuk untuk langsung memutar media.</string>
+    <string name="notif_done_manual_folder">Selesai diunduh, tapi gagal dilacak! Buka folder manual.</string>
+    <string name="notif_eta_format"> | Sisa: %1$d dtk</string>
 </resources>

@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.CF.magicdwonload.BuildConfig
+import com.CF.magicdwonload.R
 import com.CF.magicdwonload.databinding.ActivitySplashBinding
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -23,8 +24,8 @@ class SplashActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         // Menarik data versi secara dinamis dari Gradle
-        binding.tvVersion.text = "Versi ${BuildConfig.VERSION_NAME}"
-        binding.tvBranding.text = "Made by WahyuMina✨"
+        binding.tvVersion.text =  getString(R.string.version_prefix, BuildConfig.VERSION_NAME)
+        binding.tvBranding.text = getString(R.string.branding_text)
 
         // Transisi ke layar utama setelah 2 detik
         lifecycleScope.launch {
