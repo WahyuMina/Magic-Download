@@ -2,6 +2,7 @@ package com.CF.magicdwonload.extractor
 
 import android.net.Uri
 import android.util.Log
+import android.util.Log.e
 import com.yausername.youtubedl_android.YoutubeDL
 import com.yausername.youtubedl_android.YoutubeDLRequest
 import kotlinx.coroutines.CancellationException
@@ -159,14 +160,14 @@ class YoutubeDLExtractor : MediaExtractor {
                     }
                 } else {
                     val lastLog = recentLogs.lastOrNull().orEmpty()
-                    Log.e(TAG, "Exit code ${response.exitCode}. Log terakhir:\n${recentLogs.joinToString("\n")}")
+                    e(TAG, "Exit code ${response.exitCode}. Log terakhir:\n${recentLogs.joinToString("\n")}")
                     "ERROR_SERVER: Kode ${response.exitCode} ($lastLog)"
                 }
             } catch (e: CancellationException) {
                 YoutubeDL.getInstance().destroyProcessById(taskId)
                 throw e
             } catch (e: Exception) {
-                Log.e(TAG, "Exception saat menjalankan YoutubeDL", e)
+                e(TAG, "Exception saat menjalankan YoutubeDL", e)
                 "ERROR_SYSTEM: ${e.message ?: "Terjadi kesalahan tidak dikenal"}"
             }
         }
