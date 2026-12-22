@@ -12,7 +12,7 @@ android {
     buildFeatures {
         viewBinding = true
         buildConfig = true
-    }
+    };
 
     defaultConfig {
         applicationId = "com.CF.magicdwonload"
@@ -58,7 +58,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("io.github.junkfood02.youtubedl-android:library:0.18.1")
     implementation("io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1")
-    implementation("io.github.junkfood02.youtubedl-android:aria2c:0.18.1")
+//    implementation("io.github.junkfood02.youtubedl-android:aria2c:0.18.1")
     implementation("com.github.bumptech.glide:glide:4.16.0")
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
